@@ -1,18 +1,5 @@
-use std::cmp::Reverse;
-use std::collections::HashMap;
 use std::fs;
 use std::io;
-
-#[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
-enum Color {
-    Red,
-    Orange,
-    Yellow,
-    Green,
-    Blue,
-    Violet,
-    Blank,
-}
 
 /*
  * 3 chars: rgr, best solution is rg which will print rgr

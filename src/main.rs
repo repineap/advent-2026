@@ -2,6 +2,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 
 fn main() {
     let day_one_solution = day1::part_1().unwrap();
@@ -20,4 +21,8 @@ fn main() {
     println!("Day 4 (part 1): {day_four_solution}");
     let day_four_solution = day4::part_2().unwrap();
     println!("Day 4 (part 2): {day_four_solution}");
+    let day_five_solution = day5::part_1().unwrap();
+    println!("Day 5 (part 1): {day_five_solution}");
+    let day_five_solution = day5::part_2().unwrap();
+    println!("Day 5 (part 2): {day_five_solution}");
 }
