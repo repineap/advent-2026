@@ -57,15 +57,20 @@ impl TreeMap {
     }
 
     fn is_square(&self, row: usize, col: usize, width: usize) -> bool {
-        match (
-            self.get_spot(row, col),
-            self.get_spot(row + width, col),
-            self.get_spot(row, col + width),
-            self.get_spot(row + width, col + width),
-        ) {
-            (Some(Spot::Tree), Some(Spot::Tree), Some(Spot::Tree), Some(Spot::Tree)) => true,
-            _ => false,
-        }
+        matches!(
+            (
+                self.get_spot(row, col),
+                self.get_spot(row + width, col),
+                self.get_spot(row, col + width),
+                self.get_spot(row + width, col + width),
+            ),
+            (
+                Some(Spot::Tree),
+                Some(Spot::Tree),
+                Some(Spot::Tree),
+                Some(Spot::Tree)
+            )
+        )
     }
 
     fn num_unqiue_rotated_squares(&self, row: usize, col: usize) -> u64 {
@@ -79,7 +84,7 @@ impl TreeMap {
         let mut count = 0;
         for right_shift in 1..self.width - col {
             for down_shift in 0..self.height - row {
-                match (
+                if let (Some(Spot::Tree), Some(Spot::Tree), Some(Spot::Tree), Some(Spot::Tree)) = (
                     self.get_spot(row, col),
                     self.get_spot(row + down_shift, col + right_shift),
                     self.get_checked_spot(
@@ -93,10 +98,7 @@ impl TreeMap {
                             .and_then(|v| v.checked_sub(down_shift)),
                     ),
                 ) {
-                    (Some(Spot::Tree), Some(Spot::Tree), Some(Spot::Tree), Some(Spot::Tree)) => {
-                        count += 1
-                    }
-                    _ => (),
+                    count += 1
                 }
             }
         }

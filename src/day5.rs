@@ -93,7 +93,7 @@ fn parse_ops(s: &str) -> Vec<Op> {
         let (Some(open), Some(close)) = (s_slice.find('['), s_slice.find(']')) else {
             break;
         };
-        out.push((&s_slice[open + 1..close]).parse().unwrap());
+        out.push(s_slice[open + 1..close].parse().unwrap());
         s_slice = &s_slice[close + 1..];
     }
     out

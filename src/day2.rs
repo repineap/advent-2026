@@ -86,7 +86,7 @@ pub fn part_1() -> Result<u64, io::Error> {
     let input = fs::read_to_string("src/input/day2.txt")?;
     let mut current_color = Color::Red;
     let mut count = 0;
-    for next_color in input.chars().flat_map(|c| Color::try_from(c)) {
+    for next_color in input.chars().flat_map(Color::try_from) {
         current_color.to_next();
         count += 1;
         while current_color != next_color {
@@ -101,7 +101,7 @@ pub fn part_1() -> Result<u64, io::Error> {
 pub fn part_2() -> Result<u64, io::Error> {
     let input = fs::read_to_string("src/input/day2.txt")?;
 
-    let mut colors_remaining: HashMap<Color, u64> = input.chars().flat_map(|c| Color::try_from(c))
+    let mut colors_remaining: HashMap<Color, u64> = input.chars().flat_map(Color::try_from)
         .fold(HashMap::new(), |mut map, color| {
             *map.entry(color).or_default() += 1;
             map
