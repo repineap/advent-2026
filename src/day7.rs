@@ -10,7 +10,10 @@ enum Instruction {
     Between(String, String),
 }
 
-enum Equation {}
+struct Description {
+    numbers: (i64, i64),
+    unknowns: HashMap<String, f64>,
+}
 
 impl FromStr for Instruction {
     type Err = String;
@@ -72,6 +75,34 @@ fn located_cached(
     location_cache: &mut HashMap<String, (i64, i64)>,
     seen: &mut HashSet<String>,
 ) -> Option<(i64, i64)> {
+    let mut descriptions: HashMap<String, Description> = HashMap::new();
+    for (symbol, insts) in inst_map {
+        for inst in insts {
+            match inst {
+                Instruction::Position(x, y) => {
+                    descriptions.insert(
+                        symbol.to_owned(),
+                        Description {
+                            numbers: (*x, *y),
+                            unknowns: HashMap::new(),
+                        },
+                    );
+                    for desc in descriptions.values_mut() {
+                        if let Some(scale) = desc.unknowns.get_mut(symbol) {
+                            let (desc_x, desc_y) = desc.numbers;
+                            desc.numbers = (
+                                desc_x + (*x as f64 * *scale) as i64,
+                                desc_y + (*y as f64 * *scale) as i64,
+                            );
+                            *scale = 0f64;
+                        }
+                    }
+                }
+                Instruction::Translation(x_disp, y_disp, other_symbol) => {}
+                Instruction::Between(_, _) => todo!(),
+            }
+        }
+    }
     let instructions = inst_map.get(target).expect("MISSING PARSE");
     if let Some(target_location) = location_cache.get(target) {
         return Some(*target_location);
