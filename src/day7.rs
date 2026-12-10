@@ -82,7 +82,6 @@ fn located_cached(
     for inst in instructions {
         match inst {
             Instruction::Position(x, y) => {
-                println!("Found position {x} {y} for {target}");
                 seen.remove(target);
                 return Some((*x, *y));
             }
